@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>고백 💗 (장난+점점작아짐)</title>
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#1a1230;
+      --card: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --accent:#ff4da6;
+      --accent2:#7c5cff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --r: 24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo","Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(255,77,166,.22), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(124,92,255,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .card{
+      width:min(920px,100%);
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.06));
+      box-shadow: var(--shadow);
+      border-radius: var(--r);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+    header{
+      padding:26px 22px 14px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.18);
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow:0 0 18px rgba(255,77,166,.55);
+    }
+    h1{
+      margin:10px 0 6px;
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing:-.6px;
+      line-height:1.2;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:14.5px;
+      line-height:1.65;
+    }
+
+    main{
+      padding:18px 22px 22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+    }
+    @media (max-width: 860px){ main{grid-template-columns:1fr} }
+
+    .panel{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      border-radius: 20px;
+      padding:18px;
+    }
+    .hero{
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(520px 240px at 10% 0%, rgba(255,77,166,.18), transparent 60%),
+        radial-gradient(520px 240px at 90% 20%, rgba(124,92,255,.18), transparent 60%),
+        rgba(0,0,0,.12);
+    }
+    .big{
+      margin:0;
+      font-size: clamp(22px, 3.6vw, 38px);
+      line-height:1.25;
+      letter-spacing:-.8px;
+    }
+    .grad{
+      background: linear-gradient(90deg, #fff, rgba(255,255,255,.88), rgba(255,77,166,.95));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .msg{
+      margin:12px 0 0;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:15px;
+      white-space:pre-line;
+    }
+
+    .btnStage{
+      margin-top:14px;
+      position:relative;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:18px;
+      padding:14px;
+      min-height:96px;
+      overflow:hidden;
+    }
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    button{
+      border:0;
+      border-radius: 16px;
+      padding:12px 14px;
+      font-weight:900;
+      cursor:pointer;
+      font-size:14px;
+      transition: transform .08s ease, filter .2s ease;
+      user-select:none;
+      touch-action: manipulation;
+      white-space:nowrap;
+    }
+    button:active{transform: translateY(1px) scale(.99)}
+    .yes{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color:#0b0b14;
+      box-shadow: 0 14px 30px rgba(255,77,166,.18);
+      padding:12px 18px;
+      letter-spacing:.4px;
+    }
+    .copy{
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    /* RUNAWAY N */
+    .no{
+      position:absolute;
+      left: 190px; top: 16px;
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+      transform-origin: center;
+      will-change: transform, left, top;
+    }
+    .no.shrink{
+      transform: scale(var(--noScale, 1));
+    }
+    @keyframes wiggle{
+      0%{transform: scale(var(--noScale,1)) rotate(0deg)}
+      25%{transform: scale(var(--noScale,1)) rotate(4deg)}
+      50%{transform: scale(var(--noScale,1)) rotate(-4deg)}
+      75%{transform: scale(var(--noScale,1)) rotate(3deg)}
+      100%{transform: scale(var(--noScale,1)) rotate(0deg)}
+    }
+    .no.wiggle{ animation: wiggle .26s ease-in-out; }
+
+    .hint{
+      margin:10px 0 0;
+      color: rgba(255,255,255,.55);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .miniGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+    @media (max-width:520px){ .miniGrid{grid-template-columns:1fr} }
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      border-radius:18px;
+      padding:12px;
+      min-height:74px;
+    }
+    .chip b{display:block; margin-bottom:6px}
+    .chip span{color:var(--muted); font-size:13.5px; line-height:1.55}
+
+    .right{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .box{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      border-radius: 20px;
+      padding:14px;
+    }
+    .box h3{margin:0 0 8px; font-size:14px}
+    .box p{margin:0; color:var(--muted); font-size:14px; line-height:1.75; white-space:pre-line}
+    .linkBtn{
+      display:inline-flex;
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color:var(--text);
+      font-weight:900;
+      text-decoration:none;
+      width:fit-content;
+    }
+
+    footer{
+      padding:12px 18px 18px;
+      border-top:1px solid rgba(255,255,255,.12);
+      color:rgba(255,255,255,.55);
+      font-size:12.5px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:16px;
+      transform: translateX(-50%);
+      padding:12px 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .22s ease, transform .22s ease;
+      font-weight:900;
+      color:var(--text);
+      max-width:min(520px, calc(100% - 28px));
+      text-align:center;
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-6px);}
+
+    .heart{
+      position:fixed;
+      top:-24px;
+      font-size:18px;
+      pointer-events:none;
+      user-select:none;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.2));
+    }
+    @keyframes fall{
+      to{
+        transform: translateY(calc(100vh + 60px)) rotate(360deg);
+        opacity:0.08;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div>
+          <div class="badge"><span class="dot"></span> 고백(장난) 페이지</div>
+          <h1>To. <span id="toName">OO</span> 💌</h1>
+          <p class="sub">
+            <b id="fromName">OO</b>가 <span id="toName2">OO</span>에게…
+            <br>진지한데… 살짝 장난도 섞었어 😙
+          </p>
+        </div>
+        <div class="badge">📅 <span id="today"></span></div>
+      </header>
+
+      <main>
+        <section class="panel hero">
+          <p class="big">나… <span class="grad">너 좋아해</span> 💗</p>
+          <p class="msg" id="mainMsg">
+너랑 있으면 웃는 일이 많아져.
+그래서 오늘은 용기 내서 말할게.
+
+나랑 만나볼래?
+          </p>
+
+          <div class="btnStage" id="stage">
+            <div class="btnRow">
+              <button class="yes" id="yesBtn">Y</button>
+              <button class="copy" id="copyBtn">메시지 복사</button>
+            </div>
+
+            <button class="no shrink" id="noBtn" aria-label="싫어 버튼">N</button>
+
+            <div class="hint" id="hint">
+              힌트: N은 도망가면서 점점 작아진다… 😈
+            </div>
+          </div>
+
+          <div class="miniGrid">
+            <div class="chip"><b>🍓 좋아하는 포인트</b><span id="moment1">예: 너 웃을 때 나도 기분 좋아지는 거</span></div>
+            <div class="chip"><b>🧁 약속</b><span id="moment2">예: 부담 주지 않고 더 다정하게</span></div>
+            <div class="chip"><b>🐣 부담은 0%</b><span>대답은 천천히 해도 괜찮아. 네 마음이 먼저야.</span></div>
+            <div class="chip"><b>☕ 제안 하나</b><span id="dateIdea">이번 주에 커피 한 잔, 어때?</span></div>
+          </div>
+        </section>
+
+        <aside class="right">
+          <div class="box"><h3>한 줄</h3><p id="oneLine">“너는 내 하루의 설레는 알림이야.”</p></div>
+
+          <div class="box">
+            <h3>답장 버튼(선택)</h3>
+            <p>오픈카톡/인스타DM/문자 링크를 넣으면 여기가 활성화돼!</p>
+            <a class="linkBtn" id="replyLink" href="#" onclick="return false;">답장하러 가기 →</a>
+          </div>
+
+          <div class="box"><h3>비밀 메시지</h3><p id="secret">N이 점점 작아져도… 마음은 더 커져 😙</p></div>
+        </aside>
+      </main>
+
+      <footer>
+        <span>made with 😈💗</span>
+        <span>CONFIG만 바꾸면 커스터마이징 끝</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사했어! 카톡에 붙여넣기만 하면 돼 😙</div>
+
+  <script>
+    // ====== 여기만 바꾸면 완성 ======
+    const CONFIG = {
+      toName: "OO",
+      fromName: "OO",
+      mainMsg: `너랑 있으면 웃는 일이 많아져.
+그래서 오늘은 용기 내서 말할게.
+
+나랑 만나볼래?`,
+      moment1: "예: 너 웃을 때 나도 기분 좋아지는 거",
+      moment2: "예: 부담 주지 않고 더 다정하게",
+      dateIdea: "이번 주에 커피 한 잔, 어때?",
+      oneLine: "“너는 내 하루의 설레는 알림이야.”",
+      replyLink: ""
+    };
+    // ===============================
+
+    const $ = (s)=>document.querySelector(s);
+
+    // date
+    const d = new Date();
+    $("#today").textContent = `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+
+    // inject
+    $("#toName").textContent = CONFIG.toName;
+    $("#toName2").textContent = CONFIG.toName;
+    $("#fromName").textContent = CONFIG.fromName;
+    $("#mainMsg").textContent = CONFIG.mainMsg;
+    $("#moment1").textContent = CONFIG.moment1;
+    $("#moment2").textContent = CONFIG.moment2;
+    $("#dateIdea").textContent = CONFIG.dateIdea;
+    $("#oneLine").textContent = CONFIG.oneLine;
+
+    // reply link
+    if (CONFIG.replyLink && CONFIG.replyLink.trim().length > 5){
+      $("#replyLink").href = CONFIG.replyLink;
+      $("#replyLink").onclick = null;
+    } else {
+      $("#replyLink").style.opacity = .55;
+      $("#replyLink").textContent = "링크 넣으면 활성화돼!";
+    }
+
+    // toast
+    const toast = $("#toast");
+    const showToast = (msg)=>{
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1600);
+    };
+
+    // hearts
+    function heartsBurst(count=28){
+      const emojis = ["💗","💖","💘","💝","✨","🫶","💞"];
+      for(let i=0;i<count;i++){
+        const el = document.createElement("div");
+        el.className = "heart";
+        el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        const left = Math.random()*100;
+        const dur = 2.1 + Math.random()*2.4;
+        const size = 14 + Math.random()*18;
+        el.style.left = left + "vw";
+        el.style.animationDuration = dur + "s";
+        el.style.fontSize = size + "px";
+        el.style.opacity = (0.72 + Math.random()*0.28).toFixed(2);
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(), dur*1000 + 200);
+      }
+    }
+
+    // YES
+    $("#yesBtn").addEventListener("click", ()=>{
+      heartsBurst(50);
+      $("#oneLine").textContent = "“헉… 진짜? 그럼 오늘부터 우리 💞”";
+      $("#secret").textContent = "Y 눌렀다? 지금 심장 박살남(좋은 의미) 🥹💗";
+      showToast("성공…! 🥹💗");
+    });
+
+    // Copy
+    $("#copyBtn").addEventListener("click", async ()=>{
+      const text =
+`To. ${CONFIG.toName}
+
+${CONFIG.mainMsg}
+
+- ${CONFIG.fromName}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("복사 완료! 😙");
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("복사 완료! 😙");
+      }
+    });
+
+    // ====== RUNAWAY + SHRINK ======
+    const stage = $("#stage");
+    const noBtn = $("#noBtn");
+
+    let noScale = 1;               // 현재 크기
+    const shrinkStep = 0.90;       // 한 번 도망칠 때마다 10% 감소
+    const minScale = 0.40;         // 최소 크기(이보다 작아지면 리셋)
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function applyNoScale(){
+      noBtn.style.setProperty("--noScale", noScale.toFixed(3));
+    }
+
+    function randomMoveNo(){
+      const rect = stage.getBoundingClientRect();
+      const pad = 10;
+      const maxX = rect.width  - noBtn.offsetWidth  - pad;
+      const maxY = rect.height - noBtn.offsetHeight - pad;
+
+      const x = clamp(Math.random() * maxX, pad, Math.max(pad, maxX));
+      const y = clamp(Math.random() * maxY, pad, Math.max(pad, maxY));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+
+    function shrinkNo(){
+      noScale *= shrinkStep;
+      if (noScale < minScale){
+        // 너무 작아지면 장난스럽게 리셋
+        noScale = 1;
+        noBtn.classList.add("wiggle");
+        setTimeout(()=>noBtn.classList.remove("wiggle"), 260);
+        showToast("너무 작아져서 리셋! 😵‍💫");
+      }
+      applyNoScale();
+    }
+
+    function runaway(){
+      shrinkNo();
+      randomMoveNo();
+    }
+
+    // 데스크탑: 마우스 근처면 도망
+    stage.addEventListener("mousemove", (e)=>{
+      const b = noBtn.getBoundingClientRect();
+      const mx = e.clientX, my = e.clientY;
+      const cx = b.left + b.width/2;
+      const cy = b.top  + b.height/2;
+      const dist = Math.hypot(mx - cx, my - cy);
+      if (dist < 95) runaway();
+    });
+
+    // 모바일: 터치하려 하면 도망
+    noBtn.addEventListener("touchstart", (e)=>{
+      e.preventDefault();
+      runaway();
+      heartsBurst(6);
+      showToast("앗😏 N은 도망+작아짐!");
+    }, {passive:false});
+
+    // (혹시) 클릭되면 멘트
+    noBtn.addEventListener("click", ()=>{
+      heartsBurst(10);
+      $("#secret").textContent = "N 눌렀다고…? 그건 거의 기적이야 🤭";
+      showToast("N 성공? 그럴 리가…!");
+      runaway();
+    });
+
+    // 초기 세팅
+    applyNoScale();
+    randomMoveNo();
+  </script>
+</body>
+</html>
